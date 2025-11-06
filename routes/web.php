@@ -14,6 +14,23 @@ use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\SuplierController;
 use App\Http\Controllers\UnitController;
 use App\Models\Suplier;
+use App\Http\Controllers\SantriController;
+use App\Http\Controllers\QuizSoalController;
+use App\Http\Controllers\AktivitasController;
+use App\Http\Controllers\AktivitasInteraktifController;
+use App\Http\Controllers\ForumController;
+use App\Http\Controllers\ForumReplyController;
+use App\Http\Controllers\PendidikanController;
+use App\Http\Controllers\KarierController;
+use App\Http\Controllers\MentorController;
+use App\Http\Controllers\JadwalMentorController;
+use App\Http\Controllers\ArtikelController;
+use App\Http\Controllers\PelatihanController;
+use App\Http\Controllers\PelatihanRegistrationController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\LowonganController;
+use App\Http\Controllers\LamaranController;
+
 
 Route::get('/', function () {
     return view('frontend');
@@ -28,7 +45,6 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 });
-
 
 Route::middleware(['auth'])->group(function () {
     Route::resource('accounts', AccountController::class);
@@ -63,9 +79,31 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('jadwal-guru', JadwalGuruController::class);
     Route::resource('produk', ProdukController::class);
     Route::resource('/Daftar-suplier', SuplierController::class);
+    Route::resource('santri', SantriController::class);
+    Route::resource('quiz_soal', QuizSoalController::class);
+    Route::resource('aktivitas', AktivitasController::class);
+    Route::resource('aktivitas_interaktif', AktivitasInteraktifController::class);
+    Route::resource('forum', ForumController::class);
 
+    // CareerEase
+    Route::get('/pendidikan', [PendidikanController::class, 'index'])->name('pendidikan.index');
+    Route::get('/karier', [KarierController::class, 'index'])->name('karier.index');
+    Route::resource('mentor', MentorController::class);
+    Route::resource('jadwalmentor', JadwalMentorController::class);
+    Route::resource('artikel', ArtikelController::class);
+    Route::resource('lowongan', \App\Http\Controllers\LowonganController::class);
+   Route::get('/lamaran', [LamaranController::class, 'index'])->name('lamaran.index');
+Route::get('/lamaran/create', [LamaranController::class, 'create'])->name('lamaran.create');
+Route::post('/lamaran/store', [LamaranController::class, 'store'])->name('lamaran.store');
+Route::get('/lamaran/{id}/edit', [LamaranController::class, 'edit'])->name('lamaran.edit');
+Route::post('/lamaran/{id}/update', [LamaranController::class, 'update'])->name('lamaran.update');
+Route::get('/lamaran/{id}/delete', [LamaranController::class, 'destroy'])->name('lamaran.delete');
+Route::resource('pelatihan', PelatihanController::class);
 
-
-    
-
+    // 🔹 PROFIL
+    Route::get('/profil', [ProfilController::class, 'index'])->name('profil.index');
+    Route::get('/profil/create', [ProfilController::class, 'create'])->name('profil.create');
+    Route::post('/profil', [ProfilController::class, 'store'])->name('profil.store');
+    Route::get('/profil/edit', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil/update', [ProfilController::class, 'update'])->name('profil.update');
 });
