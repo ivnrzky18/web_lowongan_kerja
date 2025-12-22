@@ -228,7 +228,7 @@
         <div class="hero-left">
           
             <div class="ceo-name">Test</div>
-            <div class="ceo-role">Big Boss dafa — CareerEase</div>
+            <div class="ceo-role">Big Boss dafagiandra — CareerEase</div>
             <div class="ceo-desc">Pemimpin produk dan visi CareerEase. Fokus membangun pengalaman konsultasi karier yang praktis, personal, dan berdampak bagi pencari kerja & talent muda.</div>
             <div class="mt-2 d-none d-md-block">
             </div>
