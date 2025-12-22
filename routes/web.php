@@ -89,10 +89,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/pendidikan', [PendidikanController::class, 'index'])->name('pendidikan.index');
     Route::get('/karier', [KarierController::class, 'index'])->name('karier.index');
     Route::resource('mentor', MentorController::class);
+     Route::get('cetak-mentor', [MentorController::class, 'cetakMentor'])->name('cetak-mentor');
     Route::resource('jadwalmentor', JadwalMentorController::class);
+         Route::get('cetak-jadwalmentor', [JadwalMentorController::class, 'cetakJadwalMentor'])->name('cetak-jadwal');
     Route::resource('artikel', ArtikelController::class);
     Route::resource('lowongan', \App\Http\Controllers\LowonganController::class);
+    Route::get('cetak-lowongan', [LowonganController::class, 'cetakLowongan'])->name('cetak-lowongan');
    Route::get('/lamaran', [LamaranController::class, 'index'])->name('lamaran.index');
+    Route::get('cetak-lamaran', [LamaranController::class, 'cetakLamaran'])->name('cetak-lamaran');
 Route::get('/lamaran/create', [LamaranController::class, 'create'])->name('lamaran.create');
 Route::post('/lamaran/store', [LamaranController::class, 'store'])->name('lamaran.store');
 Route::get('/lamaran/{id}/edit', [LamaranController::class, 'edit'])->name('lamaran.edit');

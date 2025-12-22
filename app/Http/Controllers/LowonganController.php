@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\LowonganModel;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class LowonganController extends Controller
@@ -32,6 +33,24 @@ class LowonganController extends Controller
 
         return redirect()->route('lowongan.index')->with('success', 'Lowongan berhasil ditambahkan!');
     }
+
+      public function cetakLowongan()
+{
+    $lowongan_models = LowonganModel::orderBy('judul')->get();
+
+    $data = [
+        'title'    => 'Cetak Data',
+        'lowongan_models' => $lowongan_models,
+    ];
+
+    $pdf = Pdf::loadView('pdf.cetak-lowongan', $data)
+              ->setPaper('A4', 'portrait');
+
+    return response()->streamDownload(
+        fn() => print($pdf->output()),
+        'data_lowongan_' . now()->format('Ymd_His') . '.pdf'
+    );
+}
 
     public function edit($id)
     {

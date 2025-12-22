@@ -8,6 +8,9 @@
             <a href="{{ route('mentor.create') }}" class="btn btn-info fw-semibold text-dark shadow-sm">
                 + Tambah Mentor
             </a>
+                        <a href="{{ route('cetak-mentor') }}" class="btn btn-danger fw-semibold text-light shadow-sm">
+                Cetak PDF
+            </a>
         </div>
 
         @if(session('success'))

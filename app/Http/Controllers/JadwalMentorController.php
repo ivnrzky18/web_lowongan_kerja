@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\JadwalMentor;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class JadwalMentorController extends Controller
@@ -30,6 +31,24 @@ class JadwalMentorController extends Controller
 
         return redirect()->route('jadwalmentor.index')->with('success', 'Jadwal mentor berhasil ditambahkan!');
     }
+
+     public function cetakJadwalMentor()
+{
+    $jadwal_mentors = JadwalMentor::orderBy('nama_mentor')->get();
+
+    $data = [
+        'title'    => 'Cetak Data',
+        'jadwal_mentors' => $jadwal_mentors,
+    ];
+
+    $pdf = Pdf::loadView('pdf.cetak-jadwal', $data)
+              ->setPaper('A4', 'portrait');
+
+    return response()->streamDownload(
+        fn() => print($pdf->output()),
+        'data_jadwal_' . now()->format('Ymd_His') . '.pdf'
+    );
+}
 
     public function edit(JadwalMentor $jadwalmentor)
     {

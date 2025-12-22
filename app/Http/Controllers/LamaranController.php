@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lamaran;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class LamaranController extends Controller
@@ -47,6 +48,24 @@ class LamaranController extends Controller
         $lamaran = Lamaran::findOrFail($id);
         return view('lamaran.edit', compact('lamaran'));
     }
+
+      public function cetakLamaran()
+{
+    $lamarans = Lamaran::orderBy('nama_lowongan')->get();
+
+    $data = [
+        'title'    => 'Cetak Data',
+        'lamarans' => $lamarans,
+    ];
+
+    $pdf = Pdf::loadView('pdf.cetak-lamaran', $data)
+              ->setPaper('A4', 'portrait');
+
+    return response()->streamDownload(
+        fn() => print($pdf->output()),
+        'data_lamaran_' . now()->format('Ymd_His') . '.pdf'
+    );
+}
 
     public function update(Request $request, $id)
     {

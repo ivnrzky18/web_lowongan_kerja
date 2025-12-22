@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mentor;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class MentorController extends Controller
@@ -35,6 +36,26 @@ class MentorController extends Controller
     {
         return view('mentor.edit', compact('mentor'));
     }
+
+     public function cetakMentor()
+{
+    $mentors = Mentor::orderBy('nama')->get();
+
+    $data = [
+        'title'    => 'Cetak Data',
+        'mentors' => $mentors,
+    ];
+
+    $pdf = Pdf::loadView('pdf.cetak-mentor', $data)
+              ->setPaper('A4', 'portrait');
+
+    return response()->streamDownload(
+        fn() => print($pdf->output()),
+        'data_mentor_' . now()->format('Ymd_His') . '.pdf'
+    );
+}
+
+
 
     public function update(Request $request, Mentor $mentor)
     {

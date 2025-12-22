@@ -8,6 +8,9 @@
             <a href="{{ route('jadwalmentor.create') }}" class="btn btn-info fw-semibold text-dark shadow-sm">
                 + Tambah Jadwal
             </a>
+              <a href="{{ route('cetak-jadwal') }}" class="btn btn-danger fw-semibold text-light shadow-sm">
+                Cetak PDF
+            </a>
         </div>
 
         @if(session('success'))

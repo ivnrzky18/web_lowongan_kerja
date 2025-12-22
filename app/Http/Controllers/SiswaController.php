@@ -7,7 +7,7 @@ use App\Models\Siswa;
 
 class SiswaController extends Controller
 {
-    // Menampilkan semua siswa
+  
     public function index()
     {
         $siswa = Siswa::all();

@@ -39,6 +39,18 @@
         transition: .3s;
     }
 
+    .btn-add, .btn-danger {
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.d-flex.gap-2 > a {
+    display: flex;
+    align-items: center;
+}
+
+
     .btn-add:hover {
         background-color: #7dd3fc;
         transform: scale(1.05);
@@ -49,7 +61,16 @@
 
     <h2>Data Lowongan</h2>
 
-    <a href="{{ route('lowongan.create') }}" class="btn btn-add">+ Tambah Lowongan</a>
+   <div class="d-flex justify-content-end gap-2 mb-3">
+    <a href="{{ route('lowongan.create') }}" class="btn btn-add d-flex align-items-center">
+        + Tambah Lowongan
+    </a>
+
+    <a href="{{ route('cetak-lowongan') }}" class="btn btn-danger d-flex align-items-center">
+        Cetak PDF
+    </a>
+</div>
+
 
     @if(session('success'))
         <div class="alert alert-success mt-2">{{ session('success') }}</div>
