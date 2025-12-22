@@ -226,10 +226,8 @@
     <div class="container">
       <div class="hero-card">
         <div class="hero-left">
-          <!-- Image file should be at public/img/ivan.jpg -->
-          <img src="{{ asset('img/ivan.jpg') }}" alt="Boss Ivan" class="ceo-avatar" onerror="this.onerror=null;this.src='https://via.placeholder.com/420x420.png?text=Boss+Ivan'">
-          <div class="ceo-info">
-            <div class="ceo-name">Don Ivan</div>
+          
+            <div class="ceo-name">Test</div>
             <div class="ceo-role">Big Boss — CareerEase</div>
             <div class="ceo-desc">Pemimpin produk dan visi CareerEase. Fokus membangun pengalaman konsultasi karier yang praktis, personal, dan berdampak bagi pencari kerja & talent muda.</div>
             <div class="mt-2 d-none d-md-block">
